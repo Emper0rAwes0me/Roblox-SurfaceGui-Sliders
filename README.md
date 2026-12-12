@@ -6,7 +6,7 @@ Because it uses `AbsoluteSize` and `AbsolutePosition`, it ignores `AnchorPoint` 
 
 
 # Setup
-## Setup a SurfaceGui Slider (Example)
+## Setup a SurfaceGui Slider
 ```lua
 -- Localscript
 local surfaceGuiSlider = require(path.to.module)
