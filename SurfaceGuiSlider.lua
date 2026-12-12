@@ -5,44 +5,19 @@ local replicatedStorage = game:GetService("ReplicatedStorage")
 local runService = game:GetService("RunService")
 local player = game:GetService("Players").LocalPlayer
 
+local moduleStorage = replicatedStorage.Modules
+local clientModules = moduleStorage.Client
+
+local surfaceGuiTools = require(clientModules.SurfaceGuiTools)
+
 local mouse = player:GetMouse()
-
-function surfaceGuiSlider.GetAbsolute2DMousePosition(surfaceGui, surface, mouseHit)
-	local surfaceSize = surface.Size
-	local surfaceCFrame =surface.CFrame
-	local guiSize = surfaceGui.AbsoluteSize
-	local relativePosition = surfaceCFrame:PointToObjectSpace(mouseHit.Position)
-	local relativeX, relativeY
-	local face = surfaceGui.Face
-	
-	if face == Enum.NormalId.Front then
-		relativeX, relativeY = relativePosition.X, relativePosition.Y
-	elseif face == Enum.NormalId.Back then
-		relativeX, relativeY = -relativePosition.X, relativePosition.Y
-	elseif face == Enum.NormalId.Left then
-		relativeX, relativeY = -relativePosition.Z, relativePosition.Y
-	elseif face == Enum.NormalId.Right then
-		relativeX, relativeY = relativePosition.Z, relativePosition.Y
-	elseif face == Enum.NormalId.Top then
-		relativeX, relativeY = relativePosition.Z, relativePosition.X
-	elseif face == Enum.NormalId.Bottom then
-		relativeX, relativeY = -relativePosition.Z, relativePosition.X
-	end
-
-	local scaleX = (((surfaceSize.X / 2) - relativeX) / surfaceSize.X)
-	local scaleY = (((surfaceSize.Y / 2) - relativeY) / surfaceSize.Y)
-	local absoluteX = scaleX * guiSize.X
-	local absoluteY = scaleY * guiSize.Y
-
-	return Vector2.new(absoluteX, absoluteY)
-end
 
 function surfaceGuiSlider:OnDrag()
 	if not self.draggingConnection then
 		self.draggingConnection = runService.RenderStepped:Connect(function()
 			local mouseHit = mouse.Hit
 			if mouse.Target == self.surface then
-				local absolutePos = self.GetAbsolute2DMousePosition(self.gui, self.surface, mouseHit)
+				local absolutePos = surfaceGuiTools.GetAbsolute2DMousePosition(self.gui, self.surface, mouseHit)
 				local parentAbsolutePos = self.frame.AbsolutePosition
 				local parentAbsoluteSize = self.frame.AbsoluteSize
 				local dragUpperBound = (parentAbsolutePos.X + parentAbsoluteSize.X) + (self.dragButton.AbsoluteSize.X / 2)
@@ -52,7 +27,7 @@ function surfaceGuiSlider:OnDrag()
 				local dragScalePosition = (dragAbsolutePosition - parentAbsolutePos) / parentAbsoluteSize
 				local dragScalePositionX = math.clamp(dragScalePosition.X, 0, 1)
 				self.dragButton.Position = UDim2.new(dragScalePositionX, 0, self.dragButton.Position.Y.Scale, 0)
-				self.resizeFrame.Size = UDim2.new(dragScalePositionX, 0, self.resizeFrame.Size.Y.Scale, 0)
+				self.resizeFrame.Size = UDim2.new(dragScalePositionX, 0, self.frame.Size.Y.Scale, 0)
 				if self.onChanged then
 					self.onChanged(dragScalePositionX)
 				end
@@ -121,8 +96,6 @@ function surfaceGuiSlider.new(parentPart: BasePart, parentFrame: GuiObject, surf
 			connection:Disconnect()
 		end
 	end)
-	
-	self:SetPercentage(0)
 
 	return self
 end
