@@ -1,6 +1,9 @@
 # Roblox-SurfaceGui-Sliders
 An easy to use, lightweight module for handling Surface GUI sliders in Roblox. <br />
 This module works for any SurfaceGui at any orientation, and supports SurfaceGuis on any `Enum.NormalId`. <br />
+This module works with `AbsoluteSize` and `AbsolutePosition` properties to calculate moving parts, but uses the `Scale` values of `UDim2` for positioning and sizing. Any `Offset` values used will be lost, so do not use them with moving parts.<br />
+Because it uses `AbsoluteSize` and `AbsolutePosition`, it ignores `AnchorPoint` and will work with any `AnchorPoint` values.
+
 
 # Setup
 ## Setup a SurfaceGui Slider (Example)
@@ -48,7 +51,7 @@ Takes 3 required positional arguments: <br />
 
 ## surfaceGuiSlider.new(parentPart: BasePart, parentFrame: GuiObject, surfaceGui: SurfaceGui, onChanged:(percent: number) -> nil, callback:(percent: number) -> nil)
 Creates a new SurfaceGui dragging handler. <br />
-Takes 5 Positional arguments: <br />
+Takes 3 required positional arguments and two optional: <br />
 - `parentPart: BasePart` - The part the SurfaceGui is being rendered on. <br />
 - `parentFrame: GuiObject` - The background GuiObject for the Draggable button and the resizable bar. (See example) <br />
 - `surfaceGui: SurfaceGui ` - The SurfaceGui Object. <br />
