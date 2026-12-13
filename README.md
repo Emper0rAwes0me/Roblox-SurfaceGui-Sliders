@@ -2,7 +2,9 @@
 An easy to use, lightweight module for handling Surface GUI sliders in Roblox. <br />
 This module works for any SurfaceGui at any orientation, and supports SurfaceGuis on any `Enum.NormalId`. <br />
 This module works with `AbsoluteSize` and `AbsolutePosition` properties to calculate moving parts, but uses the `Scale` values of `UDim2` for positioning and sizing. Any `Offset` values used will be lost, so do not use them with moving parts.<br />
-Because it uses `AbsoluteSize` and `AbsolutePosition`, it ignores `AnchorPoint` and will work with any `AnchorPoint` values.
+Because it uses `AbsoluteSize` and `AbsolutePosition`, it ignores `AnchorPoint` and will work with any `AnchorPoint` values.<br />
+<br />
+For any reasonable implementation of a SurfaceGui draggable object, you should instead use [UIDragDetectors](https://create.roblox.com/docs/reference/engine/classes/UIDragDetector). 
 
 
 # Setup
