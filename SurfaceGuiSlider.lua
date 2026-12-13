@@ -49,11 +49,9 @@ function surfaceGuiSlider:OnDrag()
 				local dragXPosition = math.clamp(absolutePos.X, dragLowerBound, dragUpperBound)
 				local dragAbsolutePosition = Vector2.new(dragXPosition - self.dragButton.AbsoluteSize.X / 2, parentAbsolutePos.Y)
 				local dragScalePosition = (dragAbsolutePosition - parentAbsolutePos) / parentAbsoluteSize
-				local dragScalePositionX = math.clamp(dragScalePosition.X, 0, 1)
-				self.dragButton.Position = UDim2.new(dragScalePositionX, 0, self.dragButton.Position.Y.Scale, 0)
-				self.resizeFrame.Size = UDim2.new(dragScalePositionX, 0, self.resizeFrame.Size.Y.Scale, 0)
+				self:SetPercentage(dragScalePosition.X)
 				if self.onChanged then
-					self.onChanged(dragScalePositionX)
+					self.onChanged(dragScalePosition.X)
 				end
 			else
 				self:StopDrag()
