@@ -1,12 +1,8 @@
 local surfaceGuiSlider = {}
 surfaceGuiSlider.__index = surfaceGuiSlider
 
-local replicatedStorage = game:GetService("ReplicatedStorage")
 local runService = game:GetService("RunService")
 local player = game:GetService("Players").LocalPlayer
-
-local moduleStorage = replicatedStorage.Modules
-local clientModules = moduleStorage.Client
 
 local mouse = player:GetMouse()
 
@@ -17,7 +13,7 @@ function surfaceGuiSlider.GetAbsolute2DMousePosition(surfaceGui, surface, mouseH
 	local relativePosition = surfaceCFrame:PointToObjectSpace(mouseHit.Position)
 	local relativeX, relativeY
 	local face = surfaceGui.Face
-	
+
 	if face == Enum.NormalId.Front then
 		relativeX, relativeY = relativePosition.X, relativePosition.Y
 	elseif face == Enum.NormalId.Back then
@@ -55,7 +51,7 @@ function surfaceGuiSlider:OnDrag()
 				local dragScalePosition = (dragAbsolutePosition - parentAbsolutePos) / parentAbsoluteSize
 				local dragScalePositionX = math.clamp(dragScalePosition.X, 0, 1)
 				self.dragButton.Position = UDim2.new(dragScalePositionX, 0, self.dragButton.Position.Y.Scale, 0)
-				self.resizeFrame.Size = UDim2.new(dragScalePositionX, 0, self.frame.Size.Y.Scale, 0)
+				self.resizeFrame.Size = UDim2.new(dragScalePositionX, 0, self.resizeFrame.Size.Y.Scale, 0)
 				if self.onChanged then
 					self.onChanged(dragScalePositionX)
 				end
@@ -87,11 +83,11 @@ function surfaceGuiSlider.new(parentPart: BasePart, parentFrame: GuiObject, surf
 		warn("The adornee (parentPart) of the SurfaceGui is required.")
 		return
 	end
-	
+
 	if not parentFrame or not surfaceGui then
 		warn("No GUI objects were given.")
 	end
-	
+
 	local self = setmetatable({
 		gui = surfaceGui,
 		frame = parentFrame,
@@ -103,20 +99,20 @@ function surfaceGuiSlider.new(parentPart: BasePart, parentFrame: GuiObject, surf
 		dragging = false,
 		draggingConnection = nil,
 	}, surfaceGuiSlider)
-	
+
 	local connections = {}
 	connections.c1 = self.dragButton.MouseButton1Down:Connect(function()
 		self:OnDrag()
 	end)
-	
+
 	connections.c2 = self.dragButton.MouseButton1Up:Connect(function()
 		self:StopDrag()
 	end)
-	
+
 	connections.c3 = mouse.Button1Up:Connect(function()
 		self:StopDrag()
 	end)
-	
+
 	connections.c4 = parentPart.Destroying:Connect(function()
 		self.callback = nil
 		self:StopDrag()
