@@ -49,9 +49,10 @@ function surfaceGuiSlider:OnDrag()
 				local dragXPosition = math.clamp(absolutePos.X, dragLowerBound, dragUpperBound)
 				local dragAbsolutePosition = Vector2.new(dragXPosition - self.dragButton.AbsoluteSize.X / 2, parentAbsolutePos.Y)
 				local dragScalePosition = (dragAbsolutePosition - parentAbsolutePos) / parentAbsoluteSize
-				self:SetPercentage(dragScalePosition.X)
+				local dragScalePositionX = math.clamp(dragScalePosition.X, 0, 1)
+				self:SetPercentage(dragScalePositionX)
 				if self.onChanged then
-					self.onChanged(dragScalePosition.X)
+					self.onChanged(dragScalePositionX)
 				end
 			else
 				self:StopDrag()
@@ -72,6 +73,7 @@ end
 
 function surfaceGuiSlider:SetPercentage(percent: number)
 	percent = math.clamp(percent, 0, 1)
+	print(percent)
 	self.dragButton.Position = UDim2.new(percent, 0, self.dragButton.Position.Y.Scale, 0)
 	self.resizeFrame.Size = UDim2.new(percent, 0, self.resizeFrame.Size.Y.Scale, 0)
 end
